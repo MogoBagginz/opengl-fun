@@ -3,14 +3,15 @@ project(opengl_fun)
 
 set(CMAKE_CXX_STANDARD 14)
 
-find_package(OpenGL REQUIRED)
+find_package(OpenGL)
 
 add_subdirectory(vendor/glfw)
+add_subdirectory(vendor/glad)
 
 include_directories(.)
 
-add_executable(opengl_fun
+add_executable(${PROJECT_NAME}
         src/main.cpp
 )
 
-target_link_libraries(opengl_fun PRIVATE glfw OpenGL::GL)
+target_link_libraries(${PROJECT_NAME} PRIVATE glfw glad OpenGL::GL)
