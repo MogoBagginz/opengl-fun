@@ -16,10 +16,15 @@
 #include <csignal>
 
 
-#define ASSERT(x) if (!(x)) raise(SIGTRAP);
-#define GLCall(x) GLClearError();\
-    x;\
-    ASSERT(GLLogCall(#x, __FILE__, __LINE__))
+#define DEBUG 1
+#define ASSERT(x) if (!(x)) raise(SIGTRAP)
+#if DEBUG == 1
+    #define GLCall(x) GLClearError();\
+        x;\
+        ASSERT(GLLogCall(#x, __FILE__, __LINE__))
+#else
+    #define GLCall(x) x
+#endif
 
 
 static void GLClearError()
