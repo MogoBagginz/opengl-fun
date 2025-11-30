@@ -13,35 +13,8 @@
 #include <fstream>
 #include <string>
 #include <sstream>
-#include <csignal>
 
-
-#define DEBUG 1
-#define ASSERT(x) if (!(x)) raise(SIGTRAP)
-#if DEBUG == 1
-    #define GLCall(x) GLClearError();\
-        x;\
-        ASSERT(GLLogCall(#x, __FILE__, __LINE__))
-#else
-    #define GLCall(x) x
-#endif
-
-
-static void GLClearError()
-{
-    while (glGetError() != GL_NO_ERROR);
-}
-
-static bool GLLogCall(const char* function, const char* file, int line)
-{
-    while (GLenum error = glGetError())
-    {
-        std::cout << "[OpenGL Error](" << error << "): " << function <<
-            " " << file << " : " << line << std::endl;
-        return false;
-    }
-    return true;
-}
+#include "Renderer.h"
 
 struct ShaderProgramSource
 {
@@ -159,7 +132,7 @@ int main(void){
         return -1;
     }
 
-    GLCall(std::cout << "OpenG version: " << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl);
+    GLCall(std::cout << "OpenGL version: " << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl);
 
     float positions[] = {
         -0.5f, -0.5f, // 0
@@ -180,9 +153,6 @@ int main(void){
     GLCall(glBindVertexArray(vertex_array_object));
 
     unsigned int buffer;
-    GLCall(glGenBuffers(1, &buffer));
-    GLCall(glBindBuffer(GL_ARRAY_BUFFER, buffer));
-    GLCall(glBufferData(GL_ARRAY_BUFFER, 5 * 2 * sizeof(float), positions, GL_STATIC_DRAW));
 
     GLCall(glEnableVertexAttribArray(0));
     GLCall(glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), 0));

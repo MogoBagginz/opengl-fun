@@ -11,7 +11,11 @@ add_subdirectory(vendor/glad)
 include_directories(.)
 
 add_executable(${PROJECT_NAME}
-        src/main.cpp
+        src/Application.cpp
+        src/Renderer.h
+        src/Renderer.cpp
+        src/VertexBuffer.h
+        src/VertexBuffer.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw glad OpenGL::GL)
