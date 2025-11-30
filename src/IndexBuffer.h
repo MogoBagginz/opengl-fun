@@ -5,8 +5,6 @@
 #ifndef OPENGL_FUN_INDEXBUFFER_H
 #define OPENGL_FUN_INDEXBUFFER_H
 
-#include <glad/glad.h>
-
 class IndexBuffer {
 private:
     unsigned int m_RendererID;

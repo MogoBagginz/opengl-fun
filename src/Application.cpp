@@ -63,9 +63,9 @@ static ShaderProgramSource ParseShader(const std::string& filepath)
     return { ss[0].str(), ss[1].str() };
 }
 
-static unsigned int CompileShader(unsigned int type, const std::string& source)
+static unsigned int CompileShader(const unsigned int type, const std::string& source)
 {
-    GLCall(unsigned int id = glCreateShader(type));
+    GLCall(const unsigned int id = glCreateShader(type));
     const char* src = source.c_str();
     GLCall(glShaderSource(id, 1, &src, nullptr));
     GLCall(glCompileShader(id));
@@ -116,7 +116,7 @@ int main(void){
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     /* Create a windowed mode window and its OpenGL context */
-    window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
+    window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL); // NOLINT(*-use-nullptr)
     if (!window)
     {
         std::cerr << "Failed to create a windowed mode window and its OpenGL context\n";
@@ -158,11 +158,11 @@ int main(void){
     VertexBuffer vertex_buffer(positions, 5 * 3 * sizeof(float));
 
     GLCall(glEnableVertexAttribArray(0));
-    GLCall(glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), 0));
+    GLCall(glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), nullptr));
 
     IndexBuffer index_buffer(indices, 9);
 
-    ShaderProgramSource source = ParseShader("../res/shaders/Basic.shader");
+    const ShaderProgramSource source = ParseShader("../res/shaders/Basic.shader");
 
 
     unsigned int shader = CreateShader(source.VertexSource, source.FragmentSource );
@@ -190,7 +190,6 @@ int main(void){
         GLCall(glUniform4f(location, r, 0.3f, 0.8f, 1.0f));
 
         GLCall(glBindVertexArray(vertex_array_object));
-        //GLCall(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, index_buffer_object));
 
         GLCall(glDrawElements(GL_TRIANGLES, 9, GL_UNSIGNED_INT, nullptr));
 
