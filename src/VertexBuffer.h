@@ -14,8 +14,8 @@ public:
     VertexBuffer(const void* data, unsigned int size);
     ~VertexBuffer();
 
-    void Bind();
-    void Unbind();
+    void Bind() const;
+    void Unbind() const;
 };
 
 #endif //OPENGL_FUN_VERTEXBUFFER_H

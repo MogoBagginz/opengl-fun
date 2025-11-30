@@ -15,6 +15,8 @@
 #include <sstream>
 
 #include "Renderer.h"
+#include "VertexBuffer.h"
+#include "IndexBuffer.h"
 
 struct ShaderProgramSource
 {
@@ -149,18 +151,16 @@ int main(void){
     };
 
     unsigned int vertex_array_object;
+
     GLCall(glGenVertexArrays(1, &vertex_array_object));
     GLCall(glBindVertexArray(vertex_array_object));
 
-    unsigned int buffer;
+    VertexBuffer vertex_buffer(positions, 5 * 3 * sizeof(float));
 
     GLCall(glEnableVertexAttribArray(0));
     GLCall(glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), 0));
 
-    unsigned int index_buffer_object;
-    GLCall(glGenBuffers(1, &index_buffer_object));
-    GLCall(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, index_buffer_object));
-    GLCall(glBufferData(GL_ELEMENT_ARRAY_BUFFER, 9 * sizeof(unsigned int), indices, GL_STATIC_DRAW));
+    IndexBuffer index_buffer(indices, 9);
 
     ShaderProgramSource source = ParseShader("../res/shaders/Basic.shader");
 
@@ -190,7 +190,7 @@ int main(void){
         GLCall(glUniform4f(location, r, 0.3f, 0.8f, 1.0f));
 
         GLCall(glBindVertexArray(vertex_array_object));
-        GLCall(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, index_buffer_object));
+        //GLCall(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, index_buffer_object));
 
         GLCall(glDrawElements(GL_TRIANGLES, 9, GL_UNSIGNED_INT, nullptr));
 
