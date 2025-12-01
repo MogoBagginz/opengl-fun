@@ -18,6 +18,8 @@ add_executable(${PROJECT_NAME}
         src/VertexBuffer.cpp
         src/IndexBuffer.h
         src/IndexBuffer.cpp
+        src/Shader.h
+        src/Shader.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw glad OpenGL::GL)
